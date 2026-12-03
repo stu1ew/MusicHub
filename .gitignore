@@ -1,0 +1,23 @@
+# Настройки с личными данными (токен, режим, цвета)
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+*.spec
+
+# Логи и кэш
+*.log
+*.cache
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+PyQt6>=6.6
+requests>=2.31
+winsdk>=1.0.0b10; sys_platform == "win32"
+yandex-music[ynison]>=2.2
+keyring>=24
