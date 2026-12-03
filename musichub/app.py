@@ -154,6 +154,7 @@ class MusicHubApp:
         self._hotkey_actions: dict[int, Callable[[], None]] = {}
         self._hotkey_filter: _HotkeyFilter | None = None
         self._autostart_action: QAction | None = None
+        self._progress_action: QAction | None = None
 
         self.overlay = LyricOverlay(settings)
         self.overlay.show()
@@ -233,6 +234,13 @@ class MusicHubApp:
         autostart.toggled.connect(self._toggle_autostart)
         menu.addAction(autostart)
         self._autostart_action = autostart
+
+        progress = QAction("Полоса прогресса", menu)
+        progress.setCheckable(True)
+        progress.setChecked(self.settings.progress_bar)
+        progress.toggled.connect(self._toggle_progress)
+        menu.addAction(progress)
+        self._progress_action = progress
         menu.addSeparator()
 
         quit_action = QAction("Выход", menu)
@@ -320,6 +328,12 @@ class MusicHubApp:
                 pass
         self._hotkey_ids.clear()
         self._hotkey_actions.clear()
+
+    def _toggle_progress(self, checked: bool) -> None:
+        self.settings.progress_bar = bool(checked)
+        self.overlay.update()
+        save_settings(self.settings)
+        log.info("Полоса прогресса: %s", "вкл" if checked else "выкл")
 
     def _toggle_autostart(self, checked: bool) -> None:
         if _set_autostart(checked):
